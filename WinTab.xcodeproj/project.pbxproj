@@ -1,0 +1,457 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		A10000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WinTab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000002 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/Info.plist,
+			);
+			target = A10000000000000000000003;
+		};
+		A10000000000000000000004 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A10000000000000000000002,
+			);
+			path = WinTab;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000005 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000006 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000007 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000003 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000008;
+			buildPhases = (
+				A10000000000000000000005,
+				A10000000000000000000006,
+				A10000000000000000000007,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000004,
+			);
+			name = WinTab;
+			productName = WinTab;
+			productReference = A10000000000000000000001;
+			productType = "com.apple.product-type.application";
+		};
+		A10000000000000000000009 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WinTab/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = app.wintab.WinTab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		A1000000000000000000000A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WinTab/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = app.wintab.WinTab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		A1000000000000000000000B = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = FixtureApp; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000000000000000000000C = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Tests/FixtureApp";
+			sourceTree = "<group>";
+		};
+		A1000000000000000000000D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000000000000000000000E = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000000000000000000000F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000010 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000011;
+			buildPhases = (
+				A1000000000000000000000D,
+				A1000000000000000000000E,
+				A1000000000000000000000F,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A1000000000000000000000C,
+			);
+			name = FixtureApp;
+			productName = FixtureApp;
+			productReference = A1000000000000000000000B;
+			productType = "com.apple.product-type.tool";
+		};
+		A10000000000000000000012 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		A10000000000000000000013 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		A10000000000000000000014 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000015 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Tests/UnitTests";
+			sourceTree = "<group>";
+		};
+		A10000000000000000000016 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000017 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000018 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000019 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000001A;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000003;
+			remoteInfo = WinTab;
+		};
+		A1000000000000000000001B = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000003;
+			targetProxy = A10000000000000000000019;
+		};
+		A1000000000000000000001C = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000001D;
+			buildPhases = (
+				A10000000000000000000016,
+				A10000000000000000000017,
+				A10000000000000000000018,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1000000000000000000001B,
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000015,
+			);
+			name = UnitTests;
+			productName = UnitTests;
+			productReference = A10000000000000000000014;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A1000000000000000000001E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.wintab.UnitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WinTab.app/Contents/MacOS/WinTab";
+			};
+			name = Debug;
+		};
+		A1000000000000000000001F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.wintab.UnitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WinTab.app/Contents/MacOS/WinTab";
+			};
+			name = Release;
+		};
+		A10000000000000000000020 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IntegrationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000021 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Tests/IntegrationTests";
+			sourceTree = "<group>";
+		};
+		A10000000000000000000022 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000023 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000024 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000025 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000001A;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000003;
+			remoteInfo = WinTab;
+		};
+		A10000000000000000000026 = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000003;
+			targetProxy = A10000000000000000000025;
+		};
+		A10000000000000000000027 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000001A;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000010;
+			remoteInfo = FixtureApp;
+		};
+		A10000000000000000000028 = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000010;
+			targetProxy = A10000000000000000000027;
+		};
+		A10000000000000000000029 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000002A;
+			buildPhases = (
+				A10000000000000000000022,
+				A10000000000000000000023,
+				A10000000000000000000024,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A10000000000000000000026,
+				A10000000000000000000028,
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000021,
+			);
+			name = IntegrationTests;
+			productName = IntegrationTests;
+			productReference = A10000000000000000000020;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A1000000000000000000002B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.wintab.IntegrationTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WinTab.app/Contents/MacOS/WinTab";
+			};
+			name = Debug;
+		};
+		A1000000000000000000002C = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.wintab.IntegrationTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WinTab.app/Contents/MacOS/WinTab";
+			};
+			name = Release;
+		};
+		A1000000000000000000002D = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1000000000000000000002E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A10000000000000000000008 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000009,
+				A1000000000000000000000A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000011 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000012,
+				A10000000000000000000013,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000001D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000001E,
+				A1000000000000000000001F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000002A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000002B,
+				A1000000000000000000002C,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000002F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000002D,
+				A1000000000000000000002E,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000030 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000004,
+				A1000000000000000000000C,
+				A10000000000000000000015,
+				A10000000000000000000021,
+				A10000000000000000000031,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000031 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000001,
+				A1000000000000000000000B,
+				A10000000000000000000014,
+				A10000000000000000000020,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001A = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = A1000000000000000000002F;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000030;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A10000000000000000000031;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000003,
+				A10000000000000000000010,
+				A1000000000000000000001C,
+				A10000000000000000000029,
+			);
+		};
+	};
+	rootObject = A1000000000000000000001A;
+}

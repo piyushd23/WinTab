@@ -1,0 +1,18 @@
+Installing WinTab (macOS 13 or later)
+
+1. Drag WinTab onto the Applications folder.
+
+2. Open WinTab from Applications. The first time, macOS says it cannot
+   check the app, because it is not notarized by Apple. Click Done, then go
+   to System Settings > Privacy & Security, scroll down and click
+   "Open Anyway" next to WinTab.
+
+3. Turn on WinTab under Privacy & Security > Accessibility. It needs this
+   to see your windows and the shortcut.
+
+4. Hold Option and press Tab. Release Option to switch.
+
+Optional: for pictures of your windows, allow Screen Recording as well.
+Without it, WinTab shows app icons. Pictures are never saved or sent.
+
+WinTab lives in the menu bar and has no Dock icon.
