@@ -15,6 +15,8 @@ struct SwitcherSession: Equatable {
     var windows: [WindowInfo]
     /// Nil when there is nothing to select, or when the selected window went away.
     var selectedID: WindowID?
+    /// Windows the user asked to close. They stay listed until they are really gone.
+    var closingIDs: Set<WindowID> = []
 
     var selectedIndex: Int? {
         selectedID.flatMap { id in windows.firstIndex { $0.id == id } }

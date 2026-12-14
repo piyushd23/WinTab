@@ -14,6 +14,8 @@ final class SwitcherEngine: ObservableObject {
     /// Called whenever a session ends, so the keyboard layer can leave its session too.
     var onSessionEnded: ((UInt64) -> Void)?
     var onActivationFailed: ((ActivationResult) -> Void)?
+    /// The selected app or window cannot be closed.
+    var onCloseFailed: (() -> Void)?
 
     var state: SwitcherState { machine.state }
 
@@ -140,11 +142,48 @@ final class SwitcherEngine: ObservableObject {
                   machine.transition(to: .navigating) else { return }
             session?.selectedID = target
             anchorIndex = session?.selectedIndex ?? 0
+        case .quitApp:
+            quitSelectedApp()
+        case .closeWindow:
+            closeSelectedWindow()
         case .confirm, .releaseModifiers:
             commit()
         case .cancel:
             cancel()
         }
+    }
+
+    private func quitSelectedApp() {
+        guard let current = session, let index = current.selectedIndex else { return }
+        let pid = current.windows[index].app.pid
+        guard activator.quitApp(of: current.windows[index].id) else {
+            onCloseFailed?()
+            return
+        }
+        markClosing(Set(current.windows.filter { $0.app.pid == pid }.map(\.id)))
+    }
+
+    private func closeSelectedWindow() {
+        guard let id = session?.selectedID else { return }
+        let token = token
+        markClosing([id])
+        activator.close(id) { [weak self] isClosed in
+            guard let self, !isClosed else { return }
+            if self.token == token { self.session?.closingIDs.remove(id) }
+            self.onCloseFailed?()
+        }
+    }
+
+    /// Moves the selection off windows that are about to go, so that letting go of the modifier
+    /// right away cannot bring one of them back to the front.
+    private func markClosing(_ ids: Set<WindowID>) {
+        guard var updated = session, let index = updated.selectedIndex,
+              machine.transition(to: .navigating) else { return }
+        updated.closingIDs.formUnion(ids)
+        let order = updated.windows[index...] + updated.windows[..<index].reversed()
+        updated.selectedID = order.first { !updated.closingIDs.contains($0.id) }?.id
+        anchorIndex = updated.selectedIndex ?? 0
+        session = updated
     }
 
     private func commit() {

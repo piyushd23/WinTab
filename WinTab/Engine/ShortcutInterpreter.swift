@@ -23,6 +23,9 @@ struct ShortcutInterpreter {
     var configuration = ShortcutConfiguration.default
     /// While true, the next key press is captured for the shortcut recorder instead of acted on.
     var isRecording = false
+    /// The keys labelled Q and W on the current keyboard layout.
+    var quitKey: UInt16 = 12
+    var closeKey: UInt16 = 13
 
     private(set) var activeToken: UInt64?
     private var lastToken: UInt64 = 0
@@ -110,6 +113,13 @@ struct ShortcutInterpreter {
         }
         if matches(.previous) { return send(.previous) }
         if matches(.next) || matches(.open) { return send(.next) }
+
+        // Q and W, with or without Command, as in the macOS app switcher. Never on repeat:
+        // holding the key must not quit one app after another.
+        if !isRepeat, pressed.modifiers.subtracting(.command).isEmpty {
+            if keyCode == quitKey { return send(.quitApp) }
+            if keyCode == closeKey { return send(.closeWindow) }
+        }
 
         switch keyCode {
         case KeyCode.leftArrow: return send(.move(.left))

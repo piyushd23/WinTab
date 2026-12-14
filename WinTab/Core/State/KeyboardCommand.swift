@@ -8,6 +8,8 @@ struct KeyboardCommand: Equatable, Sendable {
         case next
         case previous
         case move(MoveDirection)
+        case quitApp
+        case closeWindow
         case confirm
         case releaseModifiers
         case cancel

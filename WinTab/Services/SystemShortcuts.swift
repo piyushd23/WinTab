@@ -66,6 +66,11 @@ extension Shortcut {
     }
 
     @MainActor
+    static func keyCode(producing letter: String) -> UInt16? {
+        KeyCode.ansi.keys.first { character(for: $0)?.lowercased() == letter }
+    }
+
+    @MainActor
     private static func character(for keyCode: UInt16) -> String? {
         guard let source = TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue(),
               let pointer = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return nil }

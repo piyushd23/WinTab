@@ -186,6 +186,43 @@ import Testing
         #expect(activator.activated == [2], "no fallback window")
     }
 
+    @Test func quittingMovesOnToAnotherAppAndKeepsTheSwitcherOpen() {
+        let other = makeApp(200, name: "Other")
+        windows.eligibleWindows = [makeWindow(1), makeWindow(2, app: other), makeWindow(3, app: other), makeWindow(4)]
+        send(.open(backward: false), .quitApp)
+        #expect(activator.quit == [2])
+        #expect(selected == 4, "not window 3: it belongs to the app that is quitting")
+        windows.eligibleWindows.removeAll { $0.app.pid == 200 }
+        engine.windowsDidChange()
+        #expect(engine.session?.windows.count == 2)
+        send(.releaseModifiers)
+        #expect(activator.activated == [4])
+    }
+
+    @Test func quittingTheOnlyAppThenReleasingActivatesNothing() {
+        send(.open(backward: false), .quitApp)
+        #expect(selected == nil)
+        send(.releaseModifiers)
+        #expect(activator.activated.isEmpty && engine.state == .idle)
+    }
+
+    @Test func closingTheLastCardSelectsTheOneBefore() {
+        send(.open(backward: true), .closeWindow)
+        #expect(activator.closed == [5])
+        #expect(selected == 4)
+    }
+
+    @Test func refusalIsReported() {
+        activator.canClose = false
+        var failures = 0
+        engine.onCloseFailed = { failures += 1 }
+        send(.open(backward: false), .quitApp)
+        #expect(selected == 2, "nothing is quitting, so stay")
+        send(.closeWindow)
+        #expect(failures == 2)
+        #expect(engine.session?.closingIDs.isEmpty == true)
+    }
+
     @Test func rapidSessionsStayIndependent() {
         for token in UInt64(1)...200 {
             send(.open(backward: token % 2 == 0), .next, .releaseModifiers, token: token)

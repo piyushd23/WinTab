@@ -48,6 +48,19 @@ final class FakeWindows: WindowProviding {
 final class FakeActivator: WindowActivating {
     var activated: [UInt64] = []
     var result = ActivationResult.activated
+    var quit: [UInt64] = []
+    var closed: [UInt64] = []
+    var canClose = true
+
+    func quitApp(of id: WindowID) -> Bool {
+        if canClose { quit.append(id.rawValue) }
+        return canClose
+    }
+
+    func close(_ id: WindowID, completion: @escaping @MainActor (Bool) -> Void) {
+        if canClose { closed.append(id.rawValue) }
+        completion(canClose)
+    }
 
     func activate(_ id: WindowID, completion: @escaping @MainActor (ActivationResult) -> Void) {
         activated.append(id.rawValue)

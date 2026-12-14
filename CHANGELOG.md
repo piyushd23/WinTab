@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). To start a new one, run `scripts/set-version.sh 1.1.0` and describe it here.
 
+## 1.2.0 (2026-12-14)
+
+- While the switcher is open, press Q to quit the selected window's app, or W to close only that window. Apps can still ask about unsaved changes.
+
 ## 1.1.0 (2026-12-14)
 
 - Update from inside the app: WinTab tells you about a new version and installs it with "Update Now". The daily check can be turned off in Settings > General.

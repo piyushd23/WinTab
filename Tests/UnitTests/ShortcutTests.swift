@@ -155,7 +155,25 @@ import Testing
 
     @Test mutating func otherKeysDoNotReachTheAppBehind() {
         _ = press(KeyCode.tab)
-        #expect(press(12) == .swallowed)
+        #expect(press(0) == .swallowed)
+    }
+
+    @Test(arguments: [ModifierSet.option, [.option, .command]])
+    func quitAndCloseKeys(_ modifiers: ModifierSet) {
+        var copy = self
+        #expect(copy.press(12, modifiers) == .ignored, "only while the switcher is open")
+        _ = copy.press(KeyCode.tab)
+        #expect(copy.press(12, modifiers).command?.action == .quitApp)
+        #expect(copy.press(12, modifiers, isRepeat: true) == .swallowed, "holding Q quits one app only")
+        #expect(copy.press(13, modifiers).command?.action == .closeWindow)
+        #expect(copy.press(12, modifiers.union(.shift)) == .swallowed)
+    }
+
+    @Test mutating func quitWorksWithCommandTab() {
+        interpreter.configuration.open = Shortcut(keyCode: KeyCode.tab, modifiers: .command)
+        #expect(press(12, .command) == .ignored, "Command-Q must keep working everywhere else")
+        _ = press(KeyCode.tab, .command)
+        #expect(press(12, .command).command?.action == .quitApp)
     }
 
     @Test mutating func endingAnOldSessionKeepsTheNewOne() {

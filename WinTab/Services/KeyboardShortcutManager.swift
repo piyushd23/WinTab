@@ -38,6 +38,7 @@ final class KeyboardShortcutManager: ObservableObject {
         if tap.start() {
             self.tap = tap
             status = .running
+            refreshKeyboardLayout()
         } else {
             status = .failed
         }
@@ -57,6 +58,16 @@ final class KeyboardShortcutManager: ObservableObject {
         guard let tap, tap.configuration != configuration else { return }
         abortSession()
         tap.interpreter.withLock { $0.configuration = configuration }
+    }
+
+    /// Finds the keys labelled Q and W, which sit elsewhere on layouts such as AZERTY.
+    func refreshKeyboardLayout() {
+        let quit = Shortcut.keyCode(producing: "q") ?? 12
+        let close = Shortcut.keyCode(producing: "w") ?? 13
+        tap?.interpreter.withLock {
+            $0.quitKey = quit
+            $0.closeKey = close
+        }
     }
 
     /// Cancels any session; used when the modifier state can no longer be trusted.

@@ -26,4 +26,8 @@ enum ActivationResult: Equatable, Sendable {
 @MainActor
 protocol WindowActivating: AnyObject {
     func activate(_ id: WindowID, completion: @escaping @MainActor (ActivationResult) -> Void)
+    /// Asks the window's app to quit. Returns false if it cannot be asked.
+    func quitApp(of id: WindowID) -> Bool
+    /// Presses the window's close button.
+    func close(_ id: WindowID, completion: @escaping @MainActor (Bool) -> Void)
 }

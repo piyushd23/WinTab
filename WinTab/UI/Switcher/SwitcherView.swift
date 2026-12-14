@@ -6,6 +6,7 @@ final class SwitcherViewModel: ObservableObject {
     struct Content: Equatable {
         var windows: [WindowInfo]
         var selectedID: WindowID?
+        var closingIDs: Set<WindowID> = []
         var layout: SwitcherLayout
     }
 
@@ -61,6 +62,7 @@ struct SwitcherView: View {
             size: content.layout.cardSizes[index], preview: previews.images[window.id],
             highlight: selection
         )
+        .opacity(content.closingIDs.contains(window.id) ? 0.35 : 1)
         .id(window.id)
         .onTapGesture { model.onChoose?(window.id) }
     }

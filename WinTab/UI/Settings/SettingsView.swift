@@ -98,6 +98,8 @@ private struct ShortcutSettings: View {
             Section("While the switcher is open") {
                 ForEach([ShortcutAction.next, .previous, .confirm, .cancel]) { field($0) }
                 LabeledContent("Move selection", value: "← → ↑ ↓")
+                LabeledContent("Quit the selected app", value: "Q")
+                LabeledContent("Close the selected window", value: "W")
             }
             Section {
                 LabeledContent("All shortcuts") {

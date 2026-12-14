@@ -39,6 +39,27 @@ final class WindowActivationService: WindowActivating {
         }
     }
 
+    func quitApp(of id: WindowID) -> Bool {
+        guard let window = discovery.catalog.window(id), window.app.bundleID != "com.apple.finder",
+              let app = NSRunningApplication(processIdentifier: window.app.pid) else { return false }
+        // The polite way: the app may still ask about unsaved changes.
+        return app.terminate()
+    }
+
+    func close(_ id: WindowID, completion: @escaping @MainActor (Bool) -> Void) {
+        guard let window = discovery.catalog.window(id),
+              let element = discovery.catalog.ref(for: id)?.axElement else { return completion(false) }
+        queue.async { [weak self] in
+            let button = element.element(kAXCloseButtonAttribute)
+            let isPressed = button?.perform(kAXPressAction) == .success
+            DispatchQueue.main.async {
+                completion(isPressed)
+                // Apps that keep closed windows in memory do not report them as destroyed.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self?.discovery.rescan(window.app.pid) }
+            }
+        }
+    }
+
     nonisolated static func perform(
         _ window: AXElement, app: NSRunningApplication, raisesAll: Bool, isSuperseded: () -> Bool
     ) -> ActivationResult {

@@ -183,7 +183,7 @@ final class WindowDiscoveryService: WindowProviding {
         }
     }
 
-    private func rescan(_ pid: pid_t) {
+    func rescan(_ pid: pid_t) {
         guard let app = NSRunningApplication(processIdentifier: pid) else { return }
         scan(app)
     }

@@ -53,6 +53,8 @@ See [docs/INSTALL.txt](docs/INSTALL.txt) for quick-reference install notes.
 | <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd> | Select previous window |
 | <kbd>Arrow keys</kbd> | Move through the window cards |
 | Release <kbd>Option</kbd>, <kbd>Return</kbd>, or click | Switch to the selected window |
+| <kbd>Q</kbd> | Quit the selected window's app (also <kbd>Command</kbd> + <kbd>Q</kbd>) |
+| <kbd>W</kbd> | Close only the selected window |
 | <kbd>Esc</kbd> | Cancel and close switcher |
 
 Everything except the arrow keys can be customized in **Settings > Keyboard Shortcuts**.

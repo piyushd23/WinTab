@@ -33,6 +33,7 @@ final class AppServices {
         engine.onSessionEnded = { [weak keyboard] in keyboard?.sessionEnded($0) }
         // No other window is brought forward instead, so let the user know nothing happened.
         engine.onActivationFailed = { result in if result != .unconfirmed { NSSound.beep() } }
+        engine.onCloseFailed = { NSSound.beep() }
         discovery.onChange = { [weak engine] in engine?.windowsDidChange() }
 
         updates.checkIfDue()
@@ -56,6 +57,7 @@ final class AppServices {
         permissions.refresh()
         loginItem.refresh()
         keyboard.recheck()
+        keyboard.refreshKeyboardLayout()
         updates.checkIfDue()
         if preferences.values.isEnabled, permissions.isTrusted { setRunning(true) }
     }

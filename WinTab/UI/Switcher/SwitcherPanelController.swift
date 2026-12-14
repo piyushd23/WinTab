@@ -39,7 +39,7 @@ final class SwitcherPanelController {
         let layout = SwitcherLayout(windows: session.windows, options: .init(preferences), available: area.size)
         engine.cardFrames = layout.cardFrames
         let content = SwitcherViewModel.Content(
-            windows: session.windows, selectedID: session.selectedID, layout: layout
+            windows: session.windows, selectedID: session.selectedID, closingIDs: session.closingIDs, layout: layout
         )
         let hasNewWindows = model.content.map { Set($0.windows.map(\.id)) != Set(content.windows.map(\.id)) } ?? false
         if model.content != content { model.content = content }
