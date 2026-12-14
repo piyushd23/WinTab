@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). To start a new one, run `scripts/set-version.sh 1.1.0` and describe it here.
 
+## 1.0.1 (2026-12-14)
+
+- Correct the instructions for renewing Accessibility access after an update.
+
 ## 1.0.0 (2026-12-14)
 
 First release.

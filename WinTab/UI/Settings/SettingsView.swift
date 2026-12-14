@@ -263,7 +263,9 @@ private struct PermissionSettings: View {
             if !permissions.isTrusted {
                 Section("How to grant access") {
                     Text("1. Open Accessibility in System Settings.")
-                    Text("2. Turn on WinTab. If it is already on, turn it off and on again.")
+                    Text("2. Turn on WinTab.")
+                    Text("Already on? It belongs to an earlier version. Select WinTab, remove it with the − button, then add it again with +.")
+                        .foregroundStyle(.secondary)
                     Text("3. Return here. Switching starts by itself.")
                     Button("Open System Settings") {
                         permissions.request()
