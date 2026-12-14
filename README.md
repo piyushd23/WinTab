@@ -20,8 +20,8 @@ WinTab lives quietly in your menu bar, makes **zero network connections**, and h
 
 Get the latest pre-built release from [GitHub Releases](https://github.com/piyushd23/WinTab/releases/latest):
 
-- **Disk Image (Recommended):** [`WinTab-1.0.0.dmg`](https://github.com/piyushd23/WinTab/releases/download/v1.0.0/WinTab-1.0.0.dmg)
-- **App Archive:** [`WinTab-1.0.0.app.zip`](https://github.com/piyushd23/WinTab/releases/download/v1.0.0/WinTab-1.0.0.app.zip)
+- **Disk Image (Recommended):** [`WinTab-1.0.1.dmg`](https://github.com/piyushd23/WinTab/releases/download/v1.0.1/WinTab-1.0.1.dmg)
+- **App Archive:** [`WinTab-1.0.1.app.zip`](https://github.com/piyushd23/WinTab/releases/download/v1.0.1/WinTab-1.0.1.app.zip)
 
 > **Requirements:** macOS 13.0 or later (macOS 14+ for live window preview thumbnails).
 
@@ -36,7 +36,7 @@ Get the latest pre-built release from [GitHub Releases](https://github.com/piyus
 
 ## Installation
 
-1. Download **`WinTab-1.0.0.dmg`** (or **`WinTab-1.0.0.app.zip`**) from the [Releases page](https://github.com/piyushd23/WinTab/releases/latest).
+1. Download **`WinTab-1.0.1.dmg`** (or **`WinTab-1.0.1.app.zip`**) from the [Releases page](https://github.com/piyushd23/WinTab/releases/latest).
 2. Open the `.dmg` and drag **WinTab** into your **Applications** folder (or unzip and move `WinTab.app` to Applications).
 3. **First launch (Gatekeeper):** Because WinTab is not notarized with an Apple Developer ID, macOS will block the first launch. Click **Done**, then open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to WinTab.
 4. **Grant Accessibility Permission:** Turn on WinTab under **System Settings > Privacy & Security > Accessibility**. This is required to list windows, bring them forward, and listen for your switcher shortcut.
