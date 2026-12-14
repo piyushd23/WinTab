@@ -1,5 +1,7 @@
 #!/bin/bash
-# Builds the app and packs it into build/WinTab-<version>.dmg, ready to share.
+# Builds the two files of a release. Attach both to the GitHub release, names unchanged:
+#   build/WinTab-<version>.dmg      for people to install
+#   build/WinTab-<version>.app.zip  for installed copies to update themselves
 set -euo pipefail
 "$(dirname "$0")/build-app.sh"
 cd "$(dirname "$0")/.."
@@ -12,4 +14,8 @@ ln -s /Applications "$STAGE/Applications"
 cp docs/INSTALL.txt "$STAGE/Read me first.txt"
 rm -f "$DMG"
 hdiutil create -quiet -volname "WinTab $VERSION" -srcfolder "$STAGE" -format UDZO "$DMG"
+ZIP="build/WinTab-$VERSION.app.zip"
+rm -f "$ZIP"
+ditto -c -k --keepParent build/WinTab.app "$ZIP"
 echo "Built $PWD/$DMG"
+echo "Built $PWD/$ZIP"

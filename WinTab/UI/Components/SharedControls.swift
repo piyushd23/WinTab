@@ -35,10 +35,13 @@ struct OptionPicker<Option: Hashable & CaseIterable & Identifiable>: View where 
 enum AppInfo {
     static let name = "WinTab"
 
+    static var shortVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
+    }
+
     static var version: String {
-        let info = Bundle.main.infoDictionary
-        let version = info?["CFBundleShortVersionString"] as? String ?? "dev"
-        let build = info?["CFBundleVersion"] as? String
+        let version = shortVersion
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String
         return build.map { "\(version) (\($0))" } ?? version
     }
 }

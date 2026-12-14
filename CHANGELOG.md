@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org). To start a new one, run `scripts/set-version.sh 1.1.0` and describe it here.
 
+## 1.1.0 (2026-12-14)
+
+- Update from inside the app: WinTab tells you about a new version and installs it with "Update Now". The daily check can be turned off in Settings > General.
+- Show previews for apps that keep an invisible window behind the visible one, such as Brave and Claude.
+- Builds now have a lasting signature, so permissions survive updates. Coming from 1.0, remove WinTab from the permission lists once and add it again.
+
 ## 1.0.1 (2026-12-14)
 
 - Correct the instructions for renewing Accessibility access after an update.

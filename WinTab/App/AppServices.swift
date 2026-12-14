@@ -12,11 +12,13 @@ final class AppServices {
     let engine: SwitcherEngine
     let recorder: ShortcutRecorder
     let previews = WindowPreviewService()
+    let updates: UpdateService
     private let panel: SwitcherPanelController
     private var subscriptions: Set<AnyCancellable> = []
 
     init(preferences: PreferencesManager) {
         self.preferences = preferences
+        updates = UpdateService(preferences: preferences)
         let values = { [unowned preferences] in preferences.values }
         discovery = WindowDiscoveryService(tracker: WindowActivityTracker(), preferences: values)
         let activator = WindowActivationService(discovery: discovery, preferences: values)
@@ -32,6 +34,8 @@ final class AppServices {
         // No other window is brought forward instead, so let the user know nothing happened.
         engine.onActivationFailed = { result in if result != .unconfirmed { NSSound.beep() } }
         discovery.onChange = { [weak engine] in engine?.windowsDidChange() }
+
+        updates.checkIfDue()
 
         // Run only while switching is both wanted and possible.
         preferences.$values.map(\.isEnabled).removeDuplicates()
@@ -52,6 +56,7 @@ final class AppServices {
         permissions.refresh()
         loginItem.refresh()
         keyboard.recheck()
+        updates.checkIfDue()
         if preferences.values.isEnabled, permissions.isTrusted { setRunning(true) }
     }
 

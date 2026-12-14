@@ -84,6 +84,9 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         let toggle = menu.addItem(withTitle: "Enable Window Switching", action: #selector(toggleEnabled), keyEquivalent: "")
         toggle.state = services.preferences.values.isEnabled ? .on : .off
         menu.addItem(.separator())
+        if let release = services.updates.availableRelease {
+            menu.addItem(withTitle: "Update to \(release.version)…", action: #selector(update), keyEquivalent: "")
+        }
         menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
         menu.items.forEach { $0.target = self }
         menu.addItem(.separator())
@@ -94,6 +97,11 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
 
     @objc private func toggleEnabled() {
         services.preferences.values.isEnabled.toggle()
+    }
+
+    @objc private func update() {
+        services.updates.install()
+        settings.show(.general)
     }
 
     @objc private func openSettings() {

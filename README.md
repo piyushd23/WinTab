@@ -14,14 +14,14 @@
 
 ---
 
-WinTab lives quietly in your menu bar, makes **zero network connections**, and has **no external dependencies**. Built natively for macOS 13 (Ventura) or later as a Universal Binary (Apple Silicon & Intel).
+WinTab lives quietly in your menu bar, keeps your **window titles and keys on your Mac**, and has **no external dependencies**. Built natively for macOS 13 (Ventura) or later as a Universal Binary (Apple Silicon & Intel).
 
 ## Download
 
 Get the latest pre-built release from [GitHub Releases](https://github.com/piyushd23/WinTab/releases/latest):
 
-- **Disk Image (Recommended):** [`WinTab-1.0.1.dmg`](https://github.com/piyushd23/WinTab/releases/download/v1.0.1/WinTab-1.0.1.dmg)
-- **App Archive:** [`WinTab-1.0.1.app.zip`](https://github.com/piyushd23/WinTab/releases/download/v1.0.1/WinTab-1.0.1.app.zip)
+- **Disk Image (Recommended):** [`WinTab-<version>.dmg`](https://github.com/piyushd23/WinTab/releases/latest)
+- **App Archive:** [`WinTab-<version>.app.zip`](https://github.com/piyushd23/WinTab/releases/latest)
 
 > **Requirements:** macOS 13.0 or later (macOS 14+ for live window preview thumbnails).
 
@@ -32,11 +32,12 @@ Get the latest pre-built release from [GitHub Releases](https://github.com/piyus
 - **Live Window Previews:** Optional window thumbnails on macOS 14+ (captured in-memory only while the switcher is open).
 - **Customizable Shortcuts:** Rebind trigger keys with built-in macOS shortcut conflict detection.
 - **Menu Bar Control Center:** No Dock icon—manage settings, app exclusions, and Launch at Login right from the menu bar.
-- **Private & Lightweight:** 100% offline with zero telemetry, zero dependencies, and native Swift/AppKit performance.
+- **Update Now:** WinTab checks GitHub for a new version at most once a day and installs it when you click. Updates must carry the developer's signature.
+- **Private & Lightweight:** Zero telemetry and zero dependencies. The only network use is the update check, which you can turn off, and native Swift/AppKit performance.
 
 ## Installation
 
-1. Download **`WinTab-1.0.1.dmg`** (or **`WinTab-1.0.1.app.zip`**) from the [Releases page](https://github.com/piyushd23/WinTab/releases/latest).
+1. Download **`WinTab-<version>.dmg`** (or **`WinTab-<version>.app.zip`**) from the [Releases page](https://github.com/piyushd23/WinTab/releases/latest).
 2. Open the `.dmg` and drag **WinTab** into your **Applications** folder (or unzip and move `WinTab.app` to Applications).
 3. **First launch (Gatekeeper):** Because WinTab is not notarized with an Apple Developer ID, macOS will block the first launch. Click **Done**, then open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to WinTab.
 4. **Grant Accessibility Permission:** Turn on WinTab under **System Settings > Privacy & Security > Accessibility**. This is required to list windows, bring them forward, and listen for your switcher shortcut.
@@ -67,7 +68,7 @@ scripts/build-app.sh
 # Launch the built app
 open build/WinTab.app
 
-# Build a shareable DMG in build/WinTab-<version>.dmg
+# Build the release files: build/WinTab-<version>.dmg and .app.zip
 scripts/make-dmg.sh
 
 # Run unit tests (uses Swift Testing)
@@ -79,11 +80,13 @@ scripts/test.sh --integration
 
 ### Rebuilding & Permissions
 
-macOS ties Accessibility and Screen Recording permissions to the app's code signature. Local builds are ad-hoc signed unless `CODESIGN_IDENTITY` is set, so **after each rebuild** you may need to remove WinTab from the permission list in System Settings and add it again. Signing with a certificate avoids this.
+macOS ties Accessibility and Screen Recording permissions to the app's code signature. `scripts/make-signing-cert.sh` creates a self-signed certificate once; builds signed with it keep their permissions. Without it, or `CODESIGN_IDENTITY`, builds are ad-hoc signed: after each one, remove WinTab from the permission list in System Settings and add it again.
 
 ### Versioning & Release
 
 - `scripts/set-version.sh 1.1.0` updates the version number across the project; see [CHANGELOG.md](CHANGELOG.md).
+- To publish an update: set the version, describe it in the changelog, commit, tag and push, run `scripts/make-dmg.sh`, then create a GitHub release from the tag with **both** files attached, names unchanged. Installed copies offer it within a day.
+- Keep a backup of the signing certificate. Installed copies refuse updates signed with any other, including a later Developer ID.
 - `scripts/release.sh` signs with a Developer ID, notarizes, staples, and zips the app (requires Xcode, an Apple Developer account, and the environment variables documented in the script).
 
 ## Known Limits

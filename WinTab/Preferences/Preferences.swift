@@ -68,6 +68,7 @@ struct Preferences: Equatable, Codable {
     var isEnabled = true
     var startsInMenuBar = true
     var showsMenuBarIcon = true
+    var checksForUpdates = true
 
     var shortcuts = ShortcutConfiguration.default
 
@@ -107,6 +108,7 @@ extension Preferences {
         read(.isEnabled, into: &isEnabled)
         read(.startsInMenuBar, into: &startsInMenuBar)
         read(.showsMenuBarIcon, into: &showsMenuBarIcon)
+        read(.checksForUpdates, into: &checksForUpdates)
         read(.shortcuts, into: &shortcuts)
         read(.theme, into: &theme)
         read(.style, into: &style)

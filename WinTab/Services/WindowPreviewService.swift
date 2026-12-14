@@ -36,7 +36,8 @@ final class WindowPreviewService: ObservableObject {
             guard let content, !Task.isCancelled else { return }
             let candidates = content.windows.filter { $0.windowLayer == 0 }
             let surfaces = candidates.map {
-                WindowSurface(pid: $0.owningApplication?.processID ?? 0, title: $0.title ?? "", frame: $0.frame)
+                WindowSurface(pid: $0.owningApplication?.processID ?? 0, title: $0.title ?? "", frame: $0.frame,
+                              isOnScreen: $0.isOnScreen)
             }
             let matches = WindowSurface.match(windows.filter { !$0.isMinimized }, to: surfaces)
 
@@ -90,22 +91,32 @@ struct WindowSurface: Equatable {
     let pid: pid_t
     let title: String
     let frame: CGRect
+    var isOnScreen = true
 
-    /// Maps windows to indices in `surfaces`. A window stays unmatched when in doubt: no preview is
-    /// better than the preview of a different window.
+    /// Maps windows to indices in `surfaces`, trying the strongest evidence first. A window stays
+    /// unmatched when in doubt: no preview is better than the preview of a different window.
     static func match(_ windows: [WindowInfo], to surfaces: [WindowSurface]) -> [WindowID: Int] {
+        let rules: [(WindowInfo, WindowSurface) -> Bool] = [
+            { $1.title == $0.title },
+            // Browsers add their own name to the title they report through Accessibility.
+            { !$1.title.isEmpty && $0.title.contains($1.title) },
+            // Titles can be out of date or missing; position alone has to do.
+            { _, _ in true },
+        ]
         var result: [WindowID: Int] = [:]
-        for window in windows {
-            guard let frame = window.frame else { continue }
-            let placed = surfaces.indices.filter {
-                surfaces[$0].pid == window.app.pid && isClose(surfaces[$0].frame, frame)
+        for rule in rules {
+            let free = Set(surfaces.indices).subtracting(result.values)
+            var claims: [Int: [WindowID]] = [:]
+            for window in windows where result[window.id] == nil {
+                guard let frame = window.frame else { continue }
+                var candidates = free.filter {
+                    surfaces[$0].pid == window.app.pid && isClose(surfaces[$0].frame, frame) && rule(window, surfaces[$0])
+                }
+                // Some apps keep an invisible twin exactly behind a window; the visible one counts.
+                if candidates.count > 1 { candidates = candidates.filter { surfaces[$0].isOnScreen } }
+                if candidates.count == 1, let only = candidates.first { claims[only, default: []].append(window.id) }
             }
-            let titled = placed.filter { surfaces[$0].title == window.title }
-            if titled.count == 1 {
-                result[window.id] = titled[0]
-            } else if titled.isEmpty, placed.count == 1 {
-                result[window.id] = placed[0]
-            }
+            for (surface, claimants) in claims where claimants.count == 1 { result[claimants[0]] = surface }
         }
         return result
     }

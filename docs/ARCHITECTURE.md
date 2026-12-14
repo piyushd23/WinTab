@@ -47,6 +47,10 @@ Workspace and Accessibility notifications keep the catalog current. There is no 
 | Sleep, wake, user switch | Cancel the session, re-check the tap |
 | An app stops responding | Calls time out after 0.5 s; its known windows stay listed |
 
+## Updates
+
+`UpdateService` asks GitHub for the latest release at launch, on wake and when the popover opens, at most once a day. "Update Now" downloads `WinTab-<version>.app.zip`. `UpdateInstaller` requires an intact signature that meets the installed app's designated requirement (same identifier, same certificate) and the announced version before it swaps the app and reopens it. Control of the GitHub account alone is therefore not enough to push an update. Ad-hoc builds have no lasting identity and cannot update themselves.
+
 ## Measuring
 
 Intervals `discovery`, `invocation`, `previews` and `activation` are signposts for Instruments, and debug log messages:

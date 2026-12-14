@@ -91,6 +91,26 @@ import Testing
         #expect(WindowSurface.match([window], to: [surface("Old title")]) == [window.id: 0])
     }
 
+    /// Seen with Brave and Claude: an off-screen window with the same owner and frame.
+    @Test(arguments: ["", "News", "News - Brave", "Something else"])
+    func invisibleTwinIsIgnored(_ title: String) {
+        let window = makeWindow(1, title: "News - Brave")
+        for twinTitle in ["", title] {
+            let twin = WindowSurface(pid: 100, title: twinTitle, frame: frame, isOnScreen: false)
+            #expect(WindowSurface.match([window], to: [twin, surface(title)]) == [window.id: 1])
+        }
+    }
+
+    @Test func browserWindowsInTheSamePlaceAreToldApartByTitle() {
+        let a = makeWindow(1, title: "News - Brave"), b = makeWindow(2, title: "Mail - Brave")
+        #expect(WindowSurface.match([a, b], to: [surface("Mail"), surface("News")]) == [a.id: 1, b.id: 0])
+    }
+
+    @Test func oneSurfaceIsNeverSharedByTwoWindows() {
+        let a = makeWindow(1, title: "A"), b = makeWindow(2, title: "B")
+        #expect(WindowSurface.match([a, b], to: [surface("")]).isEmpty)
+    }
+
     @Test func ambiguousWindowsGetNoPreview() {
         #expect(WindowSurface.match([makeWindow(1, title: "A")], to: [surface("A"), surface("A")]).isEmpty)
         #expect(WindowSurface.match([makeWindow(1, title: "A")], to: [surface("B"), surface("C")]).isEmpty)

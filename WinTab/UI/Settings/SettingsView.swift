@@ -26,7 +26,7 @@ struct SettingsView: View {
     @ViewBuilder
     private func detail(_ section: SettingsSection) -> some View {
         switch section {
-        case .general: GeneralSettings(preferences: services.preferences, loginItem: services.loginItem)
+        case .general: GeneralSettings(preferences: services.preferences, loginItem: services.loginItem, updates: services.updates)
         case .shortcuts: ShortcutSettings(preferences: services.preferences, recorder: services.recorder)
         case .appearance: AppearanceSettings(preferences: services.preferences)
         case .windows: WindowBehaviorSettings(preferences: services.preferences)
@@ -40,6 +40,7 @@ struct SettingsView: View {
 private struct GeneralSettings: View {
     @ObservedObject var preferences: PreferencesManager
     @ObservedObject var loginItem: LoginItemManager
+    let updates: UpdateService
     @State private var confirmsRestore = false
 
     var body: some View {
@@ -61,6 +62,12 @@ private struct GeneralSettings: View {
                     Text("Show menu bar icon")
                     Text("When hidden, open WinTab again from Finder or Spotlight to get back here.")
                 }
+            }
+            Section {
+                UpdateStatusView(updates: updates)
+                Toggle("Check for updates automatically", isOn: preferences.binding(\.checksForUpdates))
+            } footer: {
+                Text("Asks GitHub for the latest version at most once a day. Nothing about you or your windows is sent.")
             }
             Section {
                 LabeledContent("Settings and shortcuts") {
@@ -258,7 +265,7 @@ private struct PermissionSettings: View {
                     Text("macOS refused keyboard monitoring. Quit and reopen WinTab; if that does not help, remove it from the Accessibility list and add it again.")
                 }
             } footer: {
-                Text("Used to list your windows, bring the chosen one forward, and notice the shortcut. Everything stays on this Mac: WinTab makes no network connections and keeps no record of titles or keys.")
+                Text("Used to list your windows, bring the chosen one forward, and notice the shortcut. Your window titles and keys never leave this Mac, and WinTab keeps no record of them.")
             }
             if !permissions.isTrusted {
                 Section("How to grant access") {

@@ -6,6 +6,7 @@ struct ControlCenterView: View {
     @ObservedObject private var permissions: PermissionManager
     @ObservedObject private var loginItem: LoginItemManager
     @ObservedObject private var keyboard: KeyboardShortcutManager
+    @ObservedObject private var updates: UpdateService
     private let openSettings: (SettingsSection) -> Void
 
     init(services: AppServices, openSettings: @escaping (SettingsSection) -> Void) {
@@ -13,6 +14,7 @@ struct ControlCenterView: View {
         permissions = services.permissions
         loginItem = services.loginItem
         keyboard = services.keyboard
+        updates = services.updates
         self.openSettings = openSettings
     }
 
@@ -24,6 +26,7 @@ struct ControlCenterView: View {
         VStack(spacing: 10) {
             header
             if !permissions.isTrusted { permissionRequest }
+            if updates.hasNews { Tile { UpdateStatusView(updates: updates) } }
             shortcuts
             appearance
             general
