@@ -51,6 +51,15 @@ final class SwitcherEngine: ObservableObject {
         perform(command.action)
     }
 
+    /// Selects the window something is being dragged over.
+    func select(_ id: WindowID) {
+        guard let current = session, current.selectedID != id, !current.closingIDs.contains(id),
+              let index = current.windows.firstIndex(where: { $0.id == id }),
+              machine.transition(to: .navigating) else { return }
+        anchorIndex = index
+        session?.selectedID = id
+    }
+
     /// Commits a window chosen with the pointer.
     func choose(_ id: WindowID) {
         guard state == .visible || state == .navigating,

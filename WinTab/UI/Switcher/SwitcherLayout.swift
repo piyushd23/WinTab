@@ -150,6 +150,11 @@ struct SwitcherLayout: Equatable {
         )
     }
 
+    /// The card at a point measured from the top-left corner of the first row's area.
+    func card(at point: CGPoint) -> Int? {
+        cardFrames.firstIndex { $0.contains(point) }
+    }
+
     private static func wrap(_ sizes: [CGSize], within limit: CGFloat, spacing: CGFloat) -> [Range<Int>] {
         var rows: [Range<Int>] = []
         var start = 0

@@ -56,6 +56,7 @@ See [docs/INSTALL.txt](docs/INSTALL.txt) for quick-reference install notes.
 | <kbd>Q</kbd> | Quit the selected window's app (also <kbd>Command</kbd> + <kbd>Q</kbd>) |
 | <kbd>W</kbd> | Close only the selected window |
 | <kbd>Esc</kbd> | Cancel and close switcher |
+| Drag onto a card | While dragging something, open the switcher and rest on a card for half a second: that window comes forward, ready for the drop |
 
 Everything except the arrow keys can be customized in **Settings > Keyboard Shortcuts**.
 

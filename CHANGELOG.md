@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org). To start a new one, run `scripts/set-version.sh 1.1.0` and describe it here.
 
+## 1.3.0 (2026-12-14)
+
+- Drag and drop between windows: while dragging, open the switcher and rest on a card for half a second to bring that window forward, then drop.
+- Cards light up under the pointer.
+
 ## 1.2.0 (2026-12-14)
 
 - While the switcher is open, press Q to quit the selected window's app, or W to close only that window. Apps can still ask about unsaved changes.

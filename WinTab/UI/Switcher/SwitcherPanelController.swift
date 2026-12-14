@@ -16,6 +16,8 @@ final class SwitcherPanelController {
     private var subscription: AnyCancellable?
     private var pendingShow: DispatchWorkItem?
     private var invocation: Metrics.Interval?
+    private var pointer: PointerTracker?
+    private var pointerTimer: Timer?
     /// Chosen once per session, so the overlay does not jump between displays.
     private var screen: NSScreen?
 
@@ -76,6 +78,41 @@ final class SwitcherPanelController {
         invocation = nil
         // Only now, so that quick taps never capture anything.
         capturePreviews()
+        startFollowingPointer()
+    }
+
+    /// Reads the pointer position while the overlay is up. During a drag macOS sends mouse events
+    /// only to the app the drag came from, so there is nothing to subscribe to.
+    private func startFollowingPointer() {
+        pointer = PointerTracker(location: NSEvent.mouseLocation, isButtonDown: Self.isButtonDown)
+        let timer = Timer(timeInterval: 1 / 30, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.followPointer() }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        pointerTimer = timer
+    }
+
+    private static var isButtonDown: Bool { NSEvent.pressedMouseButtons & 1 != 0 }
+
+    private func followPointer() {
+        guard let content = model.content else { return }
+        let location = NSEvent.mouseLocation
+        let isInside = panel.frame.contains(location)
+        let point = CGPoint(
+            x: location.x - panel.frame.minX - model.cardsOrigin.x,
+            y: panel.frame.maxY - location.y - model.cardsOrigin.y
+        )
+        let card = isInside ? content.layout.card(at: point).map { content.windows[$0].id } : nil
+        guard let outcome = pointer?.update(
+            location: location, isButtonDown: Self.isButtonDown, isInsidePanel: isInside, card: card,
+            now: ProcessInfo.processInfo.systemUptime
+        ) else { return }
+
+        if model.hoveredID != outcome.hovered { model.hoveredID = outcome.hovered }
+        // While dragging, the card under the pointer is the selection, so letting go of the
+        // modifier goes there too.
+        if outcome.isDragging, let id = outcome.hovered { engine.select(id) }
+        if let id = outcome.springs, !content.closingIDs.contains(id) { engine.choose(id) }
     }
 
     private func capturePreviews() {
@@ -94,6 +131,10 @@ final class SwitcherPanelController {
         pendingShow = nil
         invocation = nil
         screen = nil
+        pointerTimer?.invalidate()
+        pointerTimer = nil
+        pointer = nil
+        model.hoveredID = nil
         previews.stop()
         if panel.isVisible { panel.orderOut(nil) }
         // Let go of the cards, so an idle app holds no titles or views.

@@ -29,7 +29,7 @@ idle -> preparing -> visible -> navigating -> committing -> idle
 
 ## Knowing the windows
 
-Workspace and Accessibility notifications keep the catalog current. There is no polling. Two timers exist: one compares modifier state while the switcher is open (4 Hz), and one checks permission while a screen asking for it is visible (1 Hz).
+Workspace and Accessibility notifications keep the catalog current. Nothing polls while the app is idle. Three short-lived timers exist: while the switcher is open, one compares modifier state (4 Hz) and one reads the pointer position (30 Hz), because macOS sends no mouse events to other apps during a drag; the third checks permission while a screen asking for it is visible (1 Hz).
 
 **Identity.** Accessibility has no public persistent window ID. Elements compare equal for the same window, and that is the primary identity. If an app replaces an element, the new one inherits the identity only when title and frame match and there is exactly one candidate.
 

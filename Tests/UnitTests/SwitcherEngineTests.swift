@@ -177,6 +177,16 @@ import Testing
         #expect(engine.state == .idle)
     }
 
+    @Test func draggingOverACardSelectsItAndReleasingGoesThere() {
+        send(.open(backward: false))
+        engine.select(WindowID(rawValue: 4))
+        #expect(selected == 4 && engine.state == .navigating)
+        engine.select(WindowID(rawValue: 99))
+        #expect(selected == 4)
+        send(.releaseModifiers)
+        #expect(activator.activated == [4])
+    }
+
     @Test func failedActivationIsReported() {
         activator.result = .windowGone
         var failure: ActivationResult?

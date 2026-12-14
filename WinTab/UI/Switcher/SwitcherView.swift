@@ -11,6 +11,9 @@ final class SwitcherViewModel: ObservableObject {
     }
 
     @Published var content: Content?
+    @Published var hoveredID: WindowID?
+    /// Top-left corner of the cards within the panel; changes when scrolling.
+    var cardsOrigin = CGPoint.zero
     var onChoose: ((WindowID) -> Void)?
 }
 
@@ -45,6 +48,14 @@ struct SwitcherView: View {
                         }
                     }
                 }
+                .background {
+                    GeometryReader { geometry in
+                        let origin = geometry.frame(in: .global).origin
+                        Color.clear
+                            .onAppear { model.cardsOrigin = origin }
+                            .onChange(of: origin) { model.cardsOrigin = $0 }
+                    }
+                }
                 .padding(layout.inset)
                 .frame(minWidth: layout.panelSize.width)
                 // The highlight glides between cards instead of jumping.
@@ -58,7 +69,8 @@ struct SwitcherView: View {
     private func card(_ window: WindowInfo, _ content: SwitcherViewModel.Content) -> some View {
         let index = content.windows.firstIndex { $0.id == window.id } ?? 0
         return WindowCard(
-            window: window, isSelected: window.id == content.selectedID, layout: content.layout,
+            window: window, isSelected: window.id == content.selectedID,
+            isHovered: window.id == model.hoveredID, layout: content.layout,
             size: content.layout.cardSizes[index], preview: previews.images[window.id],
             highlight: selection
         )
@@ -76,6 +88,7 @@ struct SwitcherView: View {
 private struct WindowCard: View {
     let window: WindowInfo
     let isSelected: Bool
+    let isHovered: Bool
     let layout: SwitcherLayout
     let size: CGSize
     let preview: CGImage?
@@ -105,6 +118,13 @@ private struct WindowCard: View {
                     }
                 }
                 .matchedGeometryEffect(id: "highlight", in: highlight)
+            } else if isHovered {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Color.primary.opacity(0.1))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1)
+                    }
             }
         }
         .contentShape(Rectangle())
