@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WinTab — Windows-style Alt+Tab for macOS</title>
+  <meta name="description" content="Hold Option and press Tab to switch between individual windows on macOS, not just apps. Fast, private, native Swift.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --accent-glow: rgba(96, 165, 250, 0.28);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7f9;
+        --surface: rgba(0, 0, 0, 0.035);
+        --surface-hover: rgba(0, 0, 0, 0.065);
+        --border: rgba(0, 0, 0, 0.08);
+        --border-strong: rgba(0, 0, 0, 0.18);
+        --text: #111827;
+        --muted: #4b5563;
+        --accent: #2563eb;
+        --accent-glow: rgba(37, 99, 235, 0.18);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background:
+        radial-gradient(900px 420px at 50% -80px, var(--accent-glow), transparent 70%),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .hero p.lead {
+      max-width: 560px;
+      margin: 0 auto 30px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--text);
+      opacity: 0.92;
+    }
+
+    .meta-line {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Interactive Switcher Demo */
+    .demo-section {
+      margin: 34px auto 68px;
+    }
+
+    .demo-stage {
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(96, 165, 250, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.12), transparent 45%),
+        var(--surface);
+      padding: 28px 22px 22px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .demo-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .kbd-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    kbd {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .switcher-hud {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: rgba(20, 22, 28, 0.72);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-color-scheme: light) {
+      .switcher-hud {
+        background: rgba(255, 255, 255, 0.84);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .switcher-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .win-card {
+      position: relative;
+      text-align: left;
+      border-radius: 12px;
+      padding: 10px;
+      border: 2px solid transparent;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      user-select: none;
+    }
+
+    .win-card:hover {
+      background: var(--surface-hover);
+    }
+
+    .win-card.active {
+      border-color: var(--accent);
+      background: rgba(96, 165, 250, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .win-preview {
+      height: 86px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      opacity: 0.75;
+    }
+
+    .win-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .win-lines span {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border-strong);
+    }
+
+    .win-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .win-title {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .win-app {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .demo-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .demo-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .demo-btn:hover { background: var(--surface-hover); }
+
+    /* Sections */
+    section {
+      margin-bottom: 72px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .card h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Install steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">
+        <img src="logo.png" alt="WinTab icon">
+        <span>WinTab</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/piyushd23/WinTab" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span id="version-pill">v1.4.0 • macOS 13+ Universal</span>
+      </div>
+      <h1>Switch windows,<br>not just apps.</h1>
+      <p class="lead">
+        Windows-style <kbd>Option</kbd> + <kbd>Tab</kbd> for macOS. Native, fast, zero dependencies, and keeps your window titles on your Mac.
+      </p>
+      <div class="actions">
+        <a id="dmg-link" class="btn btn-primary" href="https://github.com/piyushd23/WinTab/releases/download/v1.4.0/WinTab-1.4.0.dmg">
+          Download .dmg
+        </a>
+        <a id="zip-link" class="btn" href="https://github.com/piyushd23/WinTab/releases/download/v1.4.0/WinTab-1.4.0.app.zip">
+          Download .app.zip
+        </a>
+      </div>
+      <div class="meta-line">
+        Apple Silicon &amp; Intel • Lives in menu bar • <a href="https://github.com/piyushd23/WinTab/releases" target="_blank" rel="noopener" style="text-decoration: underline;">All releases</a>
+      </div>
+    </header>
+
+    <div class="demo-section">
+      <div class="demo-stage">
+        <div class="demo-hint">
+          <span>Interactive preview — click a card or use the controls</span>
+          <div class="kbd-row">
+            <kbd>Tab</kbd> next &nbsp;
+            <kbd>Shift+Tab</kbd> prev &nbsp;
+            <kbd>W</kbd> close &nbsp;
+            <kbd>Q</kbd> quit app
+          </div>
+        </div>
+
+        <div class="switcher-hud" id="hud"></div>
+
+        <div class="demo-controls">
+          <span id="demo-status">Selected: <strong>README.md — VS Code</strong></span>
+          <div style="display:flex; gap:8px;">
+            <button class="demo-btn" id="btn-prev" type="button">Prev</button>
+            <button class="demo-btn" id="btn-next" type="button">Next (Tab)</button>
+            <button class="demo-btn" id="btn-close" type="button">Close (W)</button>
+            <button class="demo-btn" id="btn-reset" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Built for speed and clarity</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Per-window MRU order</h3>
+          <p>Cycle through every open window of your Dock apps in most-recently-used order, not just one icon per app.</p>
+        </div>
+        <div class="card">
+          <h3>Live window previews</h3>
+          <p>Optional crisp window thumbnails on macOS 14+, captured strictly in-memory while the switcher is open.</p>
+        </div>
+        <div class="card">
+          <h3>Close &amp; quit in-place</h3>
+          <p>Press <kbd>W</kbd> to close a single window or <kbd>Q</kbd> to quit an app right from the switcher.</p>
+        </div>
+        <div class="card">
+          <h3>Drag &amp; drop through</h3>
+          <p>Hold a file, open WinTab, hover over any window card for 0.5s to bring it forward, and drop.</p>
+        </div>
+        <div class="card">
+          <h3>Three layouts &amp; themes</h3>
+          <p>Switch between previews, titles, or icons in three sizes with automatic Light and Dark mode.</p>
+        </div>
+        <div class="card">
+          <h3>Private &amp; self-updating</h3>
+          <p>Zero telemetry and zero dependencies. Optional daily check against GitHub Releases with one-click updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install in 30 seconds</h2>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Move to Applications</h3>
+          <p>Open <strong>WinTab.dmg</strong> and drag WinTab into your Applications folder.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Allow first launch</h3>
+          <p>WinTab isn't notarized yet. On first launch click <strong>Done</strong>, then open <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Grant Accessibility</h3>
+          <p>Enable WinTab in <strong>Privacy &amp; Security &gt; Accessibility</strong> (and optionally Screen Recording for live previews).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>WinTab — Open-source window switcher for macOS</span>
+      <div class="footer-links">
+        <a href="https://github.com/piyushd23/WinTab" target="_blank" rel="noopener">Source</a>
+        <a href="https://github.com/piyushd23/WinTab/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/piyushd23/WinTab/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+        <a href="https://github.com/piyushd23/WinTab/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Fetch latest release assets from GitHub so download buttons stay current.
+    fetch("https://api.github.com/repos/piyushd23/WinTab/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !rel.tag_name) return;
+        document.getElementById("version-pill").textContent = `${rel.tag_name} • macOS 13+ Universal`;
+        const dmg = rel.assets?.find(a => a.name.endsWith(".dmg"));
+        const zip = rel.assets?.find(a => a.name.endsWith(".app.zip"));
+        if (dmg) document.getElementById("dmg-link").href = dmg.browser_download_url;
+        if (zip) document.getElementById("zip-link").href = zip.browser_download_url;
+      })
+      .catch(() => {});
+
+    // Interactive WinTab switcher demo.
+    const initialCards = [
+      { app: "VS Code", title: "SwitcherEngine.swift", color: "#3b82f6", letter: "VS" },
+      { app: "Safari", title: "WinTab Releases — GitHub", color: "#0ea5e9", letter: "Sa" },
+      { app: "Terminal", title: "zsh — scripts/make-dmg.sh", color: "#374151", letter: ">_" },
+      { app: "Notes", title: "Release Checklist", color: "#eab308", letter: "No" }
+    ];
+
+    let cards = [...initialCards];
+    let selected = 0;
+
+    const hud = document.getElementById("hud");
+    const status = document.getElementById("demo-status");
+
+    function render() {
+      hud.innerHTML = "";
+      if (cards.length === 0) {
+        status.innerHTML = "All demo windows closed — click <strong>Reset</strong>";
+        return;
+      }
+      if (selected >= cards.length) selected = cards.length - 1;
+      cards.forEach((c, i) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "win-card" + (i === selected ? " active" : "");
+        el.innerHTML = `
+          <div class="win-preview">
+            <div class="win-dots">
+              <span style="background:#ef4444"></span>
+              <span style="background:#f59e0b"></span>
+              <span style="background:#10b981"></span>
+            </div>
+            <div class="win-lines">
+              <span style="width:72%"></span>
+              <span style="width:92%"></span>
+              <span style="width:54%"></span>
+            </div>
+          </div>
+          <div class="win-meta">
+            <div class="app-badge" style="background:${c.color}">${c.letter}</div>
+            <div style="min-width:0">
+              <div class="win-title">${c.title}</div>
+              <div class="win-app">${c.app}</div>
+            </div>
+          </div>
+        `;
+        el.addEventListener("click", () => { selected = i; render(); });
+        hud.appendChild(el);
+      });
+      const cur = cards[selected];
+      status.innerHTML = `Selected: <strong>${cur.title} — ${cur.app}</strong>`;
+    }
+
+    function next() { if (cards.length) { selected = (selected + 1) % cards.length; render(); } }
+    function prev() { if (cards.length) { selected = (selected - 1 + cards.length) % cards.length; render(); } }
+    function closeSelected() { if (cards.length) { cards.splice(selected, 1); render(); } }
+    function quitSelectedApp() {
+      if (!cards.length) return;
+      const target = cards[selected].app;
+      cards = cards.filter(c => c.app !== target);
+      render();
+    }
+
+    document.getElementById("btn-next").addEventListener("click", next);
+    document.getElementById("btn-prev").addEventListener("click", prev);
+    document.getElementById("btn-close").addEventListener("click", closeSelected);
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      cards = [...initialCards];
+      selected = 0;
+      render();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "Tab") {
+        e.preventDefault();
+        e.shiftKey ? prev() : next();
+      } else if (e.key === "ArrowRight") {
+        next();
+      } else if (e.key === "ArrowLeft") {
+        prev();
+      } else if (e.key.toLowerCase() === "w") {
+        closeSelected();
+      } else if (e.key.toLowerCase() === "q") {
+        quitSelectedApp();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
