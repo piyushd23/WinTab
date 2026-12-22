@@ -36,6 +36,7 @@ struct WindowFilterEngine {
         { window, _ in
             window.app.bundleID.map(systemBundleIDs.contains) == true ? .systemProcess : nil
         },
+        { window, _ in window.app.isRegular ? nil : .backgroundProcess },
         { window, _ in window.role == "AXWindow" ? nil : .notAWindow },
         { window, _ in window.isReachable ? nil : .unreachable },
         subroleRule,
@@ -52,8 +53,6 @@ struct WindowFilterEngine {
 
     private static func subroleRule(_ window: WindowInfo, _: WindowFilterSettings) -> IneligibilityReason? {
         if window.subrole == "AXStandardWindow" { return nil }
-        // Menu-bar and background apps only contribute proper windows.
-        guard window.app.isRegular else { return .backgroundProcess }
 
         switch window.subrole {
         case "AXDialog":

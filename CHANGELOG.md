@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). To start a new one, run `scripts/set-version.sh 1.1.0` and describe it here.
 
+## 1.4.0 (2026-12-22)
+
+- Only show applications that appear in the Dock; menu-bar-only and background apps are no longer listed in the switcher.
+
 ## 1.3.0 (2026-12-14)
 
 - Drag and drop between windows: while dragging, open the switcher and rest on a card for half a second to bring that window forward, then drop.

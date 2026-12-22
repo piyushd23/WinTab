@@ -183,9 +183,9 @@ import Testing
         #expect(reason(desktop) == .notAWindow)
     }
 
-    @Test func backgroundAppsNeedAStandardWindow() {
+    @Test func backgroundAndMenuBarAppsAreExcluded() {
         let agent = makeApp(isRegular: false)
-        #expect(reason(makeWindow(1, app: agent)) == nil)
+        #expect(reason(makeWindow(1, app: agent)) == .backgroundProcess)
         #expect(reason(makeWindow(1, app: agent, subrole: "AXDialog")) == .backgroundProcess)
     }
 

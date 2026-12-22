@@ -178,8 +178,9 @@ final class WindowDiscoveryService: WindowProviding {
             // Asking our own process through Accessibility off the main thread is unsafe.
             guard pid > 0, pid != ProcessInfo.processInfo.processIdentifier, !app.isTerminated else { return false }
             if app.bundleIdentifier.map(WindowFilterEngine.systemBundleIDs.contains) == true { return false }
-            // Background apps are only worth a look when they have something on screen.
-            return app.activationPolicy == .regular || onScreenOwners.contains(pid) || !catalog.refs(pid: pid).isEmpty
+            // Only Dock-visible (.regular) apps belong in the switcher; keep rescanning
+            // non-regular pids only if they still have stale entries in the catalog.
+            return app.activationPolicy == .regular || !catalog.refs(pid: pid).isEmpty
         }
     }
 
