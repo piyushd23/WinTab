@@ -8,42 +8,24 @@
   <link rel="icon" type="image/png" href="logo.png">
   <style>
     :root {
-      --bg: #0c0a09;
-      --bg-elevated: #161311;
-      --surface: rgba(255, 255, 255, 0.04);
-      --surface-hover: rgba(255, 255, 255, 0.075);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #fafaf9;
-      --muted: #a8a29e;
+      --bg: #fdfaf6;
+      --bg-card: #ffffff;
+      --surface: rgba(28, 25, 23, 0.03);
+      --surface-hover: rgba(255, 115, 20, 0.06);
+      --border: rgba(28, 25, 23, 0.08);
+      --border-strong: rgba(28, 25, 23, 0.15);
+      --text: #1c1917;
+      --muted: #57534e;
       --amber: #ffb020;
       --orange: #ff5a00;
       --accent-grad: linear-gradient(135deg, #ffb32c 0%, #ff5a00 100%);
-      --accent-soft: rgba(255, 115, 20, 0.16);
-      --accent-glow: rgba(255, 107, 0, 0.24);
-      --hud-bg: rgba(24, 20, 18, 0.82);
-      --win-bg: #1c1917;
+      --accent-soft: rgba(255, 107, 0, 0.1);
+      --accent-glow: rgba(255, 130, 35, 0.16);
+      --hud-bg: rgba(255, 253, 250, 0.88);
       --radius: 18px;
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       --mono: ui-monospace, "SF Mono", Menlo, monospace;
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #fdfaf6;
-        --bg-elevated: #ffffff;
-        --surface: rgba(28, 25, 23, 0.035);
-        --surface-hover: rgba(28, 25, 23, 0.065);
-        --border: rgba(28, 25, 23, 0.08);
-        --border-strong: rgba(28, 25, 23, 0.16);
-        --text: #1c1917;
-        --muted: #57534e;
-        --accent-soft: rgba(255, 107, 0, 0.11);
-        --accent-glow: rgba(255, 120, 20, 0.16);
-        --hud-bg: rgba(255, 252, 248, 0.86);
-        --win-bg: #ffffff;
-      }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,7 +43,7 @@
       line-height: 1.6;
       overflow-x: hidden;
       background:
-        radial-gradient(950px 460px at 50% -100px, var(--accent-glow), transparent 70%),
+        radial-gradient(1000px 480px at 50% -110px, var(--accent-glow), transparent 72%),
         var(--bg);
     }
 
@@ -73,7 +55,6 @@
       padding: 0 24px;
     }
 
-    /* Entrance keyframes */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -95,7 +76,7 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(22px);
       transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
     }
     .reveal.visible {
@@ -115,7 +96,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 650;
+      font-weight: 700;
       font-size: 16px;
       letter-spacing: -0.02em;
     }
@@ -124,7 +105,7 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      box-shadow: 0 4px 14px rgba(255, 90, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(255, 90, 0, 0.22);
     }
 
     .nav-links {
@@ -136,21 +117,21 @@
     }
 
     .nav-links a { transition: color 0.18s ease; }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--orange); }
 
     /* Hero */
     .hero {
-      padding: 34px 0 28px;
+      padding: 36px 0 30px;
       text-align: center;
     }
 
     .hero-icon {
-      width: 76px;
-      height: 76px;
-      border-radius: 19px;
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
       margin: 0 auto 20px;
       display: block;
-      box-shadow: 0 18px 42px rgba(255, 90, 0, 0.28), 0 0 0 1px var(--border);
+      box-shadow: 0 18px 40px rgba(255, 90, 0, 0.22), 0 0 0 1px var(--border);
       animation: floatSlow 5s ease-in-out infinite;
     }
 
@@ -161,10 +142,11 @@
       padding: 5px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg-card);
       font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(28, 25, 23, 0.04);
     }
 
     .pill-dot {
@@ -172,7 +154,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--orange);
-      box-shadow: 0 0 10px var(--orange);
+      box-shadow: 0 0 8px rgba(255, 90, 0, 0.6);
     }
 
     h1 {
@@ -214,28 +196,27 @@
       border-radius: 12px;
       font-size: 14.5px;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.05);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+      border-color: rgba(255, 90, 0, 0.35);
+      box-shadow: 0 8px 20px rgba(28, 25, 23, 0.08);
     }
 
     .btn-primary {
       background: var(--accent-grad);
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 10px 26px rgba(255, 90, 0, 0.3);
+      box-shadow: 0 10px 24px rgba(255, 90, 0, 0.28);
     }
 
     .btn-primary:hover {
-      background: var(--accent-grad);
-      box-shadow: 0 14px 32px rgba(255, 90, 0, 0.42);
+      box-shadow: 0 14px 30px rgba(255, 90, 0, 0.38);
       border-color: transparent;
     }
 
@@ -244,9 +225,28 @@
       color: var(--muted);
     }
 
-    /* Interactive Animated Desktop + Switcher Demo */
+    kbd {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 1px 0 var(--border);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    kbd.pressed {
+      transform: translateY(1px) scale(0.95);
+      background: var(--accent-soft);
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* Animated Desktop + Switcher Showcase */
     .demo-section {
-      margin: 34px auto 78px;
+      margin: 34px auto 84px;
     }
 
     .demo-stage {
@@ -254,12 +254,11 @@
       border-radius: 24px;
       border: 1px solid var(--border);
       background:
-        radial-gradient(600px 260px at 18% 12%, rgba(255, 179, 44, 0.14), transparent 60%),
-        radial-gradient(600px 260px at 82% 88%, rgba(255, 90, 0, 0.14), transparent 60%),
-        var(--surface);
+        radial-gradient(640px 260px at 15% 15%, rgba(255, 179, 44, 0.16), transparent 60%),
+        radial-gradient(640px 260px at 85% 85%, rgba(255, 90, 0, 0.12), transparent 60%),
+        #ffffff;
       padding: 20px;
-      overflow: hidden;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 24px 64px rgba(28, 25, 23, 0.08);
     }
 
     .demo-topbar {
@@ -280,37 +279,18 @@
       padding: 4px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--bg);
     }
 
-    kbd {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-    }
-
-    kbd.pressed {
-      transform: translateY(1px) scale(0.95);
-      background: var(--accent-soft);
-      border-color: var(--orange);
-      color: var(--amber);
-    }
-
-    /* Simulated macOS Desktop behind HUD */
     .desktop-canvas {
       position: relative;
-      height: 290px;
+      height: 310px;
       border-radius: 16px;
       border: 1px solid var(--border);
       background:
-        radial-gradient(circle at 25% 25%, rgba(255, 145, 0, 0.18), transparent 50%),
-        radial-gradient(circle at 75% 75%, rgba(255, 70, 0, 0.14), transparent 50%),
-        linear-gradient(160deg, rgba(255,255,255,0.03), rgba(0,0,0,0.08));
+        radial-gradient(circle at 22% 25%, rgba(255, 179, 44, 0.22), transparent 50%),
+        radial-gradient(circle at 78% 75%, rgba(255, 90, 0, 0.16), transparent 50%),
+        linear-gradient(155deg, #fffaf3 0%, #f5efe7 100%);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -319,19 +299,20 @@
 
     .bg-window {
       position: absolute;
-      width: 58%;
-      max-width: 440px;
-      height: 195px;
-      border-radius: 12px;
+      width: 56%;
+      max-width: 430px;
+      height: 205px;
+      border-radius: 13px;
       border: 1px solid var(--border-strong);
-      background: var(--win-bg);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      background: #ffffff;
+      box-shadow: 0 18px 42px rgba(28, 25, 23, 0.12);
       padding: 12px 14px;
       transition:
-        transform 0.55s var(--ease-spring),
-        opacity 0.45s ease,
-        filter 0.45s ease,
-        border-color 0.35s ease;
+        transform 0.65s var(--ease-spring),
+        opacity 0.5s ease,
+        filter 0.5s ease,
+        border-color 0.35s ease,
+        box-shadow 0.45s ease;
       pointer-events: none;
     }
 
@@ -339,7 +320,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
@@ -351,27 +332,27 @@
     .bg-window-body {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .code-line {
       height: 7px;
       border-radius: 4px;
-      background: var(--surface-hover);
+      background: rgba(28, 25, 23, 0.08);
     }
 
     .bg-window.is-front {
       z-index: 4;
       opacity: 1;
       filter: blur(0px);
-      border-color: rgba(255, 130, 30, 0.45);
+      border-color: rgba(255, 90, 0, 0.42);
+      box-shadow: 0 24px 54px rgba(255, 90, 0, 0.14), 0 12px 26px rgba(28, 25, 23, 0.1);
       transform: translate(0, 0) scale(1);
     }
-    .bg-window.pos-1 { z-index: 3; opacity: 0.72; filter: blur(1px); transform: translate(-18%, -8%) scale(0.92); }
-    .bg-window.pos-2 { z-index: 2; opacity: 0.52; filter: blur(1.5px); transform: translate(18%, -6%) scale(0.88); }
-    .bg-window.pos-3 { z-index: 1; opacity: 0.35; filter: blur(2px); transform: translate(0%, 10%) scale(0.84); }
+    .bg-window.pos-1 { z-index: 3; opacity: 0.78; filter: blur(0.8px); transform: translate(-20%, -8%) scale(0.92); }
+    .bg-window.pos-2 { z-index: 2; opacity: 0.56; filter: blur(1.5px); transform: translate(20%, -6%) scale(0.88); }
+    .bg-window.pos-3 { z-index: 1; opacity: 0.36; filter: blur(2px); transform: translate(0%, 10%) scale(0.84); }
 
-    /* Frosted WinTab HUD overlay */
     .switcher-hud {
       position: relative;
       z-index: 10;
@@ -381,11 +362,12 @@
       gap: 10px;
       padding: 12px;
       border-radius: 18px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(28, 25, 23, 0.14);
       background: var(--hud-bg);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 56px rgba(28, 25, 23, 0.18);
+      pointer-events: none;
     }
 
     @media (max-width: 720px) {
@@ -395,35 +377,26 @@
     }
 
     .win-card {
-      position: relative;
-      text-align: left;
       border-radius: 12px;
       padding: 9px;
       border: 2px solid transparent;
-      background: var(--surface);
-      cursor: pointer;
+      background: rgba(28, 25, 23, 0.03);
       transition:
-        border-color 0.22s ease,
-        background 0.22s ease,
-        transform 0.35s var(--ease-spring),
-        box-shadow 0.25s ease;
-      user-select: none;
-    }
-
-    .win-card:hover {
-      background: var(--surface-hover);
-      transform: translateY(-2px);
+        border-color 0.25s ease,
+        background 0.25s ease,
+        transform 0.4s var(--ease-spring),
+        box-shadow 0.3s ease;
     }
 
     .win-card.active {
       border-color: var(--orange);
-      background: var(--accent-soft);
+      background: rgba(255, 107, 0, 0.1);
       transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 10px 24px rgba(255, 90, 0, 0.22);
+      box-shadow: 0 10px 24px rgba(255, 90, 0, 0.18);
     }
 
     .win-preview {
-      height: 68px;
+      height: 66px;
       border-radius: 8px;
       border: 1px solid var(--border);
       margin-bottom: 8px;
@@ -431,11 +404,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+      background: #ffffff;
     }
 
     .win-lines { display: flex; flex-direction: column; gap: 4px; }
-    .win-lines span { height: 4px; border-radius: 3px; background: var(--border-strong); }
+    .win-lines span { height: 4px; border-radius: 3px; background: rgba(28, 25, 23, 0.12); }
 
     .win-meta { display: flex; align-items: center; gap: 7px; }
 
@@ -467,80 +440,111 @@
       text-overflow: ellipsis;
     }
 
-    .demo-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .demo-btn {
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .demo-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
-    .demo-btn.on { border-color: var(--orange); color: var(--amber); background: var(--accent-soft); }
-
     /* Sections */
-    section { margin-bottom: 76px; }
+    section { margin-bottom: 84px; }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
 
     h2 {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
     }
 
-    .grid {
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
-    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
 
     .card {
       padding: 22px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
-      background: var(--surface);
-      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, background 0.25s ease;
+      background: var(--bg-card);
+      box-shadow: 0 4px 18px rgba(28, 25, 23, 0.03);
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card:hover {
       transform: translateY(-3px);
       border-color: rgba(255, 115, 20, 0.35);
-      background: var(--surface-hover);
+      box-shadow: 0 12px 28px rgba(255, 90, 0, 0.08);
     }
 
     .card h3 {
       font-size: 15.5px;
-      font-weight: 600;
+      font-weight: 650;
       margin-bottom: 6px;
       letter-spacing: -0.01em;
     }
 
     .card p { font-size: 13.5px; color: var(--muted); }
 
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+    /* Shortcuts table */
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    @media (max-width: 780px) { .steps { grid-template-columns: 1fr; } }
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 13.5px;
+    }
+
+    .layout-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .layout-chip {
+      padding: 14px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .layout-chip span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
     .step-num {
       display: inline-grid;
@@ -549,27 +553,80 @@
       height: 26px;
       border-radius: 8px;
       background: var(--accent-soft);
-      border: 1px solid rgba(255, 115, 20, 0.35);
-      color: var(--amber);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      color: var(--orange);
       font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 12px;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 44px;
+    /* Trust / Open Source banner */
+    .banner {
+      padding: 32px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 107, 0, 0.22);
+      background:
+        radial-gradient(500px 200px at 90% 50%, rgba(255, 145, 0, 0.14), transparent 70%),
+        var(--bg-card);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      font-size: 13px;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.04);
+    }
+
+    .banner p {
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-top: 6px;
+    }
+
+    /* Structured Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0 48px;
+      font-size: 13.5px;
       color: var(--muted);
     }
 
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a:hover { color: var(--text); }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 780px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+    }
   </style>
 </head>
 <body>
@@ -581,6 +638,7 @@
       </a>
       <div class="nav-links">
         <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
         <a href="#install">Install</a>
         <a href="https://github.com/piyushd23/WinTab" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -609,47 +667,38 @@
       </div>
     </header>
 
+    <!-- Continuous Animated Switcher Preview -->
     <div class="demo-section anim-in d4">
-      <div class="demo-stage" id="demo-stage">
+      <div class="demo-stage">
         <div class="demo-topbar">
           <div class="key-pill">
             <kbd id="key-opt">⌥ Option</kbd>
             <span>+</span>
             <kbd id="key-tab">⇥ Tab</kbd>
-            <span style="margin-left:4px;">Live switcher simulation</span>
           </div>
-          <div>
-            <kbd>Tab</kbd> next · <kbd>W</kbd> close · <kbd>Q</kbd> quit
-          </div>
+          <span id="demo-status">Switching to <strong>SwitcherEngine.swift — VS Code</strong></span>
         </div>
 
         <div class="desktop-canvas" id="desktop-canvas">
           <div class="switcher-hud" id="hud"></div>
         </div>
-
-        <div class="demo-controls">
-          <span id="demo-status">Active: <strong>SwitcherEngine.swift — VS Code</strong></span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="demo-btn on" id="btn-auto" type="button">Auto-play: On</button>
-            <button class="demo-btn" id="btn-prev" type="button">Prev</button>
-            <button class="demo-btn" id="btn-next" type="button">Next (Tab)</button>
-            <button class="demo-btn" id="btn-close" type="button">Close (W)</button>
-            <button class="demo-btn" id="btn-reset" type="button">Reset</button>
-          </div>
-        </div>
       </div>
     </div>
 
+    <!-- Section 1: Features -->
     <section id="features" class="reveal">
-      <h2>Designed to feel native</h2>
-      <div class="grid">
+      <div class="section-head">
+        <div class="eyebrow">Features</div>
+        <h2>Designed to feel native</h2>
+      </div>
+      <div class="grid-3">
         <div class="card">
           <h3>Per-window MRU order</h3>
           <p>Cycle through every open window of your Dock apps in most-recently-used order, not just one icon per app.</p>
         </div>
         <div class="card">
           <h3>Dock apps only</h3>
-          <p>Clean list without menu-bar or background clutter — only applications with real windows in your Dock appear.</p>
+          <p>Clean switcher without menu-bar or background clutter — only applications with real windows in your Dock appear.</p>
         </div>
         <div class="card">
           <h3>Live window previews</h3>
@@ -670,9 +719,54 @@
       </div>
     </section>
 
+    <!-- Section 2: Shortcuts & Customization -->
+    <section id="shortcuts" class="reveal">
+      <div class="section-head">
+        <div class="eyebrow">Workflow</div>
+        <h2>Fast keyboard control &amp; custom layouts</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Default shortcuts</h3>
+          <p>Every shortcut except arrow navigation can be customized with built-in macOS conflict detection.</p>
+          <div class="shortcut-list">
+            <div class="shortcut-row">
+              <span>Next window</span>
+              <div><kbd>⌥ Option</kbd> + <kbd>Tab</kbd></div>
+            </div>
+            <div class="shortcut-row">
+              <span>Previous window</span>
+              <div><kbd>⌥</kbd> + <kbd>⇧</kbd> + <kbd>Tab</kbd></div>
+            </div>
+            <div class="shortcut-row">
+              <span>Close window / Quit app</span>
+              <div><kbd>W</kbd> / <kbd>Q</kbd></div>
+            </div>
+            <div class="shortcut-row">
+              <span>Cancel switcher</span>
+              <div><kbd>Esc</kbd></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Three visual layouts</h3>
+          <p>Pick the density that fits your screen in three sizes, with automatic Light and Dark appearance and per-app exclusions.</p>
+          <div class="layout-pills">
+            <div class="layout-chip">Previews<span>Live thumbnails</span></div>
+            <div class="layout-chip">Titles<span>Compact list</span></div>
+            <div class="layout-chip">Icons<span>Minimal grid</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Installation -->
     <section id="install" class="reveal">
-      <h2>Install in 30 seconds</h2>
-      <div class="steps">
+      <div class="section-head">
+        <div class="eyebrow">Setup</div>
+        <h2>Install in 30 seconds</h2>
+      </div>
+      <div class="grid-3">
         <div class="card">
           <div class="step-num">1</div>
           <h3>Move to Applications</h3>
@@ -691,13 +785,55 @@
       </div>
     </section>
 
+    <!-- Section 4: Open Source -->
+    <section class="reveal">
+      <div class="banner">
+        <div>
+          <div class="eyebrow">Open Source</div>
+          <h2>Built in native Swift &amp; AppKit</h2>
+          <p>No Electron, no background bloat, and no analytics. Inspect the architecture, run the Swift Testing suite, or build from source with Command Line Tools alone.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/piyushd23/WinTab" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
-      <span>WinTab — Open-source window switcher for macOS</span>
-      <div class="footer-links">
-        <a href="https://github.com/piyushd23/WinTab" target="_blank" rel="noopener">Source</a>
-        <a href="https://github.com/piyushd23/WinTab/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/piyushd23/WinTab/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
-        <a href="https://github.com/piyushd23/WinTab/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="#" style="margin-bottom:10px;">
+            <img src="logo.png" alt="WinTab icon">
+            <span>WinTab</span>
+          </a>
+          <p style="max-width:260px;">Windows-style per-window Alt+Tab switcher built natively for macOS 13 and later.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Downloads</h4>
+          <ul>
+            <li><a id="footer-dmg" href="https://github.com/piyushd23/WinTab/releases/download/v1.4.0/WinTab-1.4.0.dmg">macOS .dmg</a></li>
+            <li><a id="footer-zip" href="https://github.com/piyushd23/WinTab/releases/download/v1.4.0/WinTab-1.4.0.app.zip">App Archive (.zip)</a></li>
+            <li><a href="https://github.com/piyushd23/WinTab/releases" target="_blank" rel="noopener">All Releases</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="#install">Install Guide</a></li>
+            <li><a href="https://github.com/piyushd23/WinTab/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li>
+            <li><a href="https://github.com/piyushd23/WinTab/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/piyushd23/WinTab" target="_blank" rel="noopener">Source Code</a></li>
+            <li><a href="https://github.com/piyushd23/WinTab/issues" target="_blank" rel="noopener">Report an Issue</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>WinTab for macOS • Universal Binary (Apple Silicon &amp; Intel)</span>
+        <span>Made by Piyush Deshmukh</span>
       </div>
     </footer>
   </div>
@@ -711,8 +847,14 @@
         document.getElementById("version-pill").textContent = `${rel.tag_name} • macOS 13+ Universal`;
         const dmg = rel.assets?.find(a => a.name.endsWith(".dmg"));
         const zip = rel.assets?.find(a => a.name.endsWith(".app.zip"));
-        if (dmg) document.getElementById("dmg-link").href = dmg.browser_download_url;
-        if (zip) document.getElementById("zip-link").href = zip.browser_download_url;
+        if (dmg) {
+          document.getElementById("dmg-link").href = dmg.browser_download_url;
+          document.getElementById("footer-dmg").href = dmg.browser_download_url;
+        }
+        if (zip) {
+          document.getElementById("zip-link").href = zip.browser_download_url;
+          document.getElementById("footer-zip").href = zip.browser_download_url;
+        }
       })
       .catch(() => {});
 
@@ -724,180 +866,95 @@
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-    // Interactive Desktop + Switcher simulation.
-    const initialCards = [
+    // Continuous animated switcher showcase (no user interaction required).
+    const cards = [
       { id: 0, app: "VS Code", title: "SwitcherEngine.swift", color: "#3b82f6", letter: "VS", widths: ["76%", "92%", "58%", "84%"] },
       { id: 1, app: "Safari", title: "WinTab Releases — GitHub", color: "#0ea5e9", letter: "Sa", widths: ["60%", "88%", "70%", "42%"] },
       { id: 2, app: "Terminal", title: "zsh — scripts/make-dmg.sh", color: "#44403c", letter: ">_", widths: ["82%", "48%", "66%", "52%"] },
       { id: 3, app: "Notes", title: "Release Checklist", color: "#ea580c", letter: "No", widths: ["54%", "78%", "88%", "62%"] }
     ];
 
-    let cards = initialCards.map(c => ({ ...c }));
     let selected = 0;
-    let autoPlay = true;
-
     const canvas = document.getElementById("desktop-canvas");
     const hud = document.getElementById("hud");
     const status = document.getElementById("demo-status");
     const keyOpt = document.getElementById("key-opt");
     const keyTab = document.getElementById("key-tab");
-    const btnAuto = document.getElementById("btn-auto");
 
-    function pulseKey(el) {
-      el.classList.add("pressed");
-      setTimeout(() => el.classList.remove("pressed"), 190);
+    // Build background desktop windows and HUD cards once so all CSS transitions animate smoothly.
+    cards.forEach((c) => {
+      const bg = document.createElement("div");
+      bg.dataset.id = String(c.id);
+      bg.className = "bg-window";
+      bg.innerHTML = `
+        <div class="bg-window-head">
+          <div class="win-dots">
+            <span style="background:#ef4444"></span>
+            <span style="background:#f59e0b"></span>
+            <span style="background:#10b981"></span>
+          </div>
+          <span>${c.app} — ${c.title}</span>
+          <span></span>
+        </div>
+        <div class="bg-window-body">
+          ${c.widths.map(w => `<div class="code-line" style="width:${w}"></div>`).join("")}
+        </div>
+      `;
+      canvas.insertBefore(bg, hud);
+
+      const card = document.createElement("div");
+      card.dataset.id = String(c.id);
+      card.className = "win-card";
+      card.innerHTML = `
+        <div class="win-preview">
+          <div class="win-dots">
+            <span style="background:#ef4444"></span>
+            <span style="background:#f59e0b"></span>
+            <span style="background:#10b981"></span>
+          </div>
+          <div class="win-lines">
+            <span style="width:${c.widths[0]}"></span>
+            <span style="width:${c.widths[1]}"></span>
+            <span style="width:${c.widths[2]}"></span>
+          </div>
+        </div>
+        <div class="win-meta">
+          <div class="app-badge" style="background:${c.color}">${c.letter}</div>
+          <div style="min-width:0">
+            <div class="win-title">${c.title}</div>
+            <div class="win-app">${c.app}</div>
+          </div>
+        </div>
+      `;
+      hud.appendChild(card);
+    });
+
+    function pulseKeys() {
+      keyOpt.classList.add("pressed");
+      keyTab.classList.add("pressed");
+      setTimeout(() => {
+        keyOpt.classList.remove("pressed");
+        keyTab.classList.remove("pressed");
+      }, 220);
     }
 
-    function render() {
-      hud.innerHTML = "";
-
-      if (cards.length === 0) {
-        canvas.querySelectorAll(".bg-window").forEach(n => n.remove());
-        status.innerHTML = "All demo windows closed — click <strong>Reset</strong>";
-        return;
-      }
-      if (selected >= cards.length) selected = cards.length - 1;
-
-      const activeIDs = new Set(cards.map(c => String(c.id)));
-      canvas.querySelectorAll(".bg-window").forEach(n => {
-        if (!activeIDs.has(n.dataset.id)) n.remove();
-      });
-
-      // Create or update background desktop windows in-place so CSS transitions animate smoothly.
+    function updateStage() {
       cards.forEach((c, i) => {
         const offset = (i - selected + cards.length) % cards.length;
         const posClass = offset === 0 ? "is-front" : `pos-${Math.min(offset, 3)}`;
-        let bg = canvas.querySelector(`.bg-window[data-id="${c.id}"]`);
-        if (!bg) {
-          bg = document.createElement("div");
-          bg.dataset.id = String(c.id);
-          bg.innerHTML = `
-            <div class="bg-window-head">
-              <div class="win-dots">
-                <span style="background:#ef4444"></span>
-                <span style="background:#f59e0b"></span>
-                <span style="background:#10b981"></span>
-              </div>
-              <span>${c.app} — ${c.title}</span>
-              <span></span>
-            </div>
-            <div class="bg-window-body">
-              ${c.widths.map(w => `<div class="code-line" style="width:${w}"></div>`).join("")}
-            </div>
-          `;
-          canvas.insertBefore(bg, hud);
-        }
-        bg.className = `bg-window ${posClass}`;
-
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = "win-card" + (i === selected ? " active" : "");
-        el.innerHTML = `
-          <div class="win-preview">
-            <div class="win-dots">
-              <span style="background:#ef4444"></span>
-              <span style="background:#f59e0b"></span>
-              <span style="background:#10b981"></span>
-            </div>
-            <div class="win-lines">
-              <span style="width:${c.widths[0]}"></span>
-              <span style="width:${c.widths[1]}"></span>
-              <span style="width:${c.widths[2]}"></span>
-            </div>
-          </div>
-          <div class="win-meta">
-            <div class="app-badge" style="background:${c.color}">${c.letter}</div>
-            <div style="min-width:0">
-              <div class="win-title">${c.title}</div>
-              <div class="win-app">${c.app}</div>
-            </div>
-          </div>
-        `;
-        el.addEventListener("click", () => {
-          stopAuto();
-          selected = i;
-          pulseKey(keyOpt);
-          render();
-        });
-        hud.appendChild(el);
+        canvas.querySelector(`.bg-window[data-id="${c.id}"]`).className = `bg-window ${posClass}`;
+        hud.querySelector(`.win-card[data-id="${c.id}"]`).className = `win-card${i === selected ? " active" : ""}`;
       });
-
       const cur = cards[selected];
-      status.innerHTML = `Active: <strong>${cur.title} — ${cur.app}</strong>`;
+      status.innerHTML = `Switching to <strong>${cur.title} — ${cur.app}</strong>`;
     }
 
-    function stepNext(fromAuto = false) {
-      if (!cards.length) return;
-      selected = (selected + 1) % cards.length;
-      pulseKey(keyOpt);
-      pulseKey(keyTab);
-      if (!fromAuto) stopAuto();
-      render();
-    }
-
-    function stepPrev() {
-      if (!cards.length) return;
-      stopAuto();
-      selected = (selected - 1 + cards.length) % cards.length;
-      pulseKey(keyOpt);
-      pulseKey(keyTab);
-      render();
-    }
-
-    function closeSelected() {
-      if (!cards.length) return;
-      stopAuto();
-      cards.splice(selected, 1);
-      render();
-    }
-
-    function quitSelectedApp() {
-      if (!cards.length) return;
-      stopAuto();
-      const target = cards[selected].app;
-      cards = cards.filter(c => c.app !== target);
-      render();
-    }
-
-    function setAuto(on) {
-      autoPlay = on;
-      btnAuto.textContent = on ? "Auto-play: On" : "Auto-play: Off";
-      btnAuto.classList.toggle("on", on);
-    }
-
-    function stopAuto() { if (autoPlay) setAuto(false); }
-
+    updateStage();
     setInterval(() => {
-      if (autoPlay && cards.length > 1) stepNext(true);
-    }, 2200);
-
-    btnAuto.addEventListener("click", () => setAuto(!autoPlay));
-    document.getElementById("btn-next").addEventListener("click", () => stepNext(false));
-    document.getElementById("btn-prev").addEventListener("click", stepPrev);
-    document.getElementById("btn-close").addEventListener("click", closeSelected);
-    document.getElementById("btn-reset").addEventListener("click", () => {
-      cards = initialCards.map(c => ({ ...c }));
-      selected = 0;
-      render();
-    });
-
-    window.addEventListener("keydown", (e) => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-      if (e.key === "Tab") {
-        e.preventDefault();
-        e.shiftKey ? stepPrev() : stepNext(false);
-      } else if (e.key === "ArrowRight") {
-        stepNext(false);
-      } else if (e.key === "ArrowLeft") {
-        stepPrev();
-      } else if (e.key.toLowerCase() === "w") {
-        closeSelected();
-      } else if (e.key.toLowerCase() === "q") {
-        quitSelectedApp();
-      }
-    });
-
-    render();
+      selected = (selected + 1) % cards.length;
+      pulseKeys();
+      updateStage();
+    }, 2000);
   </script>
 </body>
 </html>
