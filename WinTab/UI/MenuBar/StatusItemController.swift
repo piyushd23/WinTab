@@ -44,7 +44,6 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
 
     private func updateAppearance() {
         item.button?.appearsDisabled = availability != .on
-        item.button?.toolTip = "\(AppInfo.name): \(availability.message)"
     }
 
     @objc private func clicked() {

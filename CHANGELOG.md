@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). To start a new one, run `scripts/set-version.sh 1.1.0` and describe it here.
 
+## 1.4.1 (2026-12-24)
+
+- Remove the menu-bar icon tooltip so "WinTab: On" no longer pops up near the menu bar.
+
 ## 1.4.0 (2026-12-22)
 
 - Only show applications that appear in the Dock; menu-bar-only and background apps are no longer listed in the switcher.
